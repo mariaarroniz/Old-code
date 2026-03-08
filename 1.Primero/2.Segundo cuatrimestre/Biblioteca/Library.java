@@ -1,15 +1,31 @@
-class Library {
+import java.time.LocalTime;
 
-    public Library(double open, double close, Book books) {
+class Library {
+    LocalTime open;
+    LocalTime close;
+    Book books;
+
+    public Library(LocalTime open, LocalTime close, Book books) {
+        this.open = open;
+        this.close = close;
+        this.books = books;
     }
 
-    
-    
+    public static void main(String[] args) {
+        Library library = new Library(LocalTime.of(9, 0), LocalTime.of(17, 0), null);
+        
+        User maria = new User("Maria", 4);
+        maria.print();
+        
+        Book bienvenidosADreamland = new Book("Bienvenidos a Dreamland", 1);
+        bienvenidosADreamland.print();
+        Book ascendidos = new Book("Ascendidos", 2);
+        ascendidos.print();
+    }
 }
 
 class User {
-
-    private Stirng name;
+    private String name;
     private int cardNumber;
 
     public User(String name, int cardNumber) {
@@ -18,30 +34,21 @@ class User {
     }
 
     public void changeName(String name) {
+        this.name = name;
     }
 
     public void changeCardNumber(int cardNumber) {
-
+        this.cardNumber = cardNumber;
     }
 
-    public String show() {
-        return this.name + "[" + this.cardNumber + "]";
-    }
-
-    public static void main(String[] args) {
-
-        User maria = new User("Maria", 69);
-        System.out.println(maria.show);
-
-        User alberto = new User("Alberto", 420);
-        System.out.println(alberto.show);
-
+    public void print() {
+        System.out.println(this.name + "[" + this.cardNumber + "]");
     }
 }
 
 class Book {
 
-    private Stirng name;
+    private String name;
     private int number;
 
     public Book(String name, int number) {
@@ -49,15 +56,7 @@ class Book {
         this.number = number;
     }
 
-    public String scan() {
-        return this.number + "[" + this.name + "]";
+    public void print() {
+        System.out.println(this.name + "[" + this.number + "]");
     }
-
-    public static void main(String[] args) {
-        
-        Book bienvenidosADreamland = new Book("Bienvenidos a Dreamland", 1);
-        Book ascendidos = new Book("Ascendidos", 2);
-
-    }
-
 }
