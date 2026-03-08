@@ -3,10 +3,12 @@ import java.util.Scanner;
 class SnailGame {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-
         String inputUsuario;
+
         double snailDepth = (int) (Math.random() * 10) + 10;
+
         int day = 0;
+
         boolean snailInside = true;
         boolean snailAlive = true;
 
@@ -46,16 +48,14 @@ class SnailGame {
                 if (chancesOfCar <= 0.35) {
                     System.out.println("Pasa un coche!");
                     snailDepth = snailDepth + 2;
+                    System.out.println("Presiona Enter para continuar tras el susto...");
+                    scanner.nextLine();
                 }
-
             }
-
-            inputUsuario = scanner.nextLine();
 
             if (day == 50) {
                 snailAlive = false;
             }
         }
-
     }
 }
