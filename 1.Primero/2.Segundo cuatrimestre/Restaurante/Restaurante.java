@@ -1,49 +1,87 @@
-import Restaurante.Cliente.Reseva;
+class Simulacion{
+    public static void main(String[] args) {
+        Restaurante restaurante = new Restaurante ("Britannia", 2, false);
+        restaurante.abrirRestaurante();
 
+        Cliente cliente1 = new Cliente("María");
+        Reserva miReserva = new Reserva (cliente1);
+
+        Cliente cliente2 = new Cliente("Alberto");
+        Reserva suReserva = new Reserva(cliente2);
+        
+        Mesa mesa1 = new Mesa (1, false);
+        Mesa mesa2 = new Mesa (2, false);
+
+        if(!mesa1.isOcupada()){
+            mesa1.recibirCliente(cliente1);
+        }
+
+        if(mesa1.isOcupada()&& !mesa2.isOcupada()){
+            mesa2.recibirCliente(cliente2);
+        }
+
+        restaurante.cerrarRestaurante();
+    }
+}
 class Restaurante {
+    private String nombre;
+    private int mesas;
+    private boolean abierto;
 
-    public Restaurante(String nombre, int mesas)
-    public Mesa (int numeroMesa)
-
-    public boolean abrirRestaurante()
-    public boolean cerrarRestaurante()
-    public void hacerReserva()
-    public boolean liberarMesa(Mesa numeroMesa)
-    public boolean mesaOcupada(Mesa numeroMesa)
-    public void recibirCliente(Cliente nombre, int dia)
-
-    Restaurante elRestaurante = new Restaurante ("Britannia", 2)
-    elRestaurante.abrirRestaurante()
-
-    Cliente mujer = new Cliente("María")
-    Reserva miReserva = new Reserva (mujer)
-
-    Cliente hombre = new Cliente("Alberto")
-    Reseva suReserva = new Reserva(hombre)
-    
-    Mesa unaMesa = new Mesa (1)
-    if(!mesaOcupada(1)){
-        unaMesa.recibirCliente(mujer)
-        unaMesa.mesaOcupada(1)
+    public Restaurante(String nombre, int mesas, boolean abierto){
+        this.nombre = nombre;
+        this.mesas = mesas;
+        this.abierto = abierto;
     }
 
-    Mesa otraMesa = new Mesa (2)
-    if(mesaOcupada(1)&& !mesaOcupada(2)){
-        otraMesa.recibirCliente(hombre)
-        otraMesa.mesaOcupada(2)
-
+    public void abrirRestaurante(){
+        this.abierto = true;
     }
- 
+
+    public void cerrarRestaurante(){
+        this.abierto = false;
+    }
+
+
+    public boolean liberarMesa(Mesa numeroMesa){
+        numeroMesa.setOcupada(false);
+        return true;
+    }
 }
 
 class Cliente {
-    public Cliente(String nombre)
+    private String nombre;
+
+    public Cliente(String nombre){
+        this.nombre = nombre;
+    }
 }
 
-class Reseva {
-    public Reseva(Cliente nombre)
+class Reserva {
+    private Cliente cliente;
+   
+    public Reserva(Cliente cliente){
+        this.cliente = cliente;
+    }
 }
 
-class Mesa{
-    public Mesa (int numeroMesa)
+class Mesa {
+    private int numeroMesa;
+    private boolean ocupada;
+
+    public Mesa (int numeroMesa,boolean ocupada){
+        this.numeroMesa = numeroMesa;
+        this.ocupada = ocupada;
+    }
+
+    public void recibirCliente(Cliente cliente){
+        this.ocupada = true;
+    }
+
+    public boolean isOcupada(){
+        return this.ocupada;
+    }
+    public void setOcupada(boolean ocupada){
+        this.ocupada = ocupada;
+    }
 }
