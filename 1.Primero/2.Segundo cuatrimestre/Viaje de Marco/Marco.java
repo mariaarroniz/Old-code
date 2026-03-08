@@ -15,29 +15,26 @@ class Marco {
 
     public void update(Weather weather, Amedio amedio) {
 
-        double speedDelay = 1.0;
+        double speddMultiplier = 1.0;
         double hoursDelay = 0.0;
 
-        if (weather.isRainingHard) {
-            speedDelay = SLOWED_CAUSE_HEAVY_RAIN;
-        } else if (weather.isRaining) {
-            speedDelay = SLOWED_CAUSE_NORMAL_RAIN;
-        } else {
-            speedDelay = speedDelay;
+        if (weather.isRainingHard()) {
+            speddMultiplier = SLOWED_CAUSE_HEAVY_RAIN;
+        } else if (weather.isRaining()) {
+            speddMultiplier = SLOWED_CAUSE_NORMAL_RAIN;
         }
 
-        if (amedio.isTired) {
-            speedDelay = SLOWED_CAUSE_AMEDIOS_TIRED;
-        } else {
-            speedDelay = speedDelay;
+
+        if (amedio.isTired()) {
+            speddMultiplier *= SLOWED_CAUSE_AMEDIOS_TIRED;
         }
 
-        if (amedio.escapes) {
+        if (amedio.escapes()) {
             hoursDelay = HOURS_LOST_CAUSE_AMEDIO;
         }
 
-        this.speed = (Math.random() * (MAX_SPEED_PER_DAY - MIN_SPEED_PER_DAY) + MIN_SPEED_PER_DAY) * speedDelay;
-        this.hours = (Math.random() * (MAX_HOURS_PER_DAY - MIN_HOURS_PER_DAY) + MIN_HOURS_PER_DAY) * hoursDelay;
+        this.speed = (Math.random() * (MAX_SPEED_PER_DAY - MIN_SPEED_PER_DAY) + MIN_SPEED_PER_DAY) * speddMultiplier;
+        this.hours = (Math.random() * (MAX_HOURS_PER_DAY - MIN_HOURS_PER_DAY) + MIN_HOURS_PER_DAY) - hoursDelay;
 
     }
 
